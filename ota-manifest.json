@@ -1,14 +1,14 @@
 {
   "channel": "stable",
-  "tag": "v2.3",
-  "published_at": "2026-12-21T18:49:29+05:30",
-  "title": "Oven Software 2.3",
+  "tag": "v2.4",
+  "published_at": "2026-12-21T19:28:04+05:30",
+  "title": "Oven Software 2.4",
   "emergency_recover": false,
   "app": {
-    "version": "2.3",
-    "url": "https://github.com/iamtheretronerd/adisil-ota/releases/download/v2.3/update-aco.apk",
-    "sha256": "ce5e0a0459cb167c3da70de8fc2544a39e40d4e2f20da90a88a13c2a57a802b5",
-    "size_bytes": 32643043
+    "version": "2.4",
+    "url": "https://github.com/iamtheretronerd/adisil-ota/releases/download/v2.4/update-aco.apk",
+    "sha256": "5a75e5f8c8242e57af3ff5a7459d877068f2437600fafb64c9178e834f3a175d",
+    "size_bytes": 32642613
   },
   "system": {
     "version": "2026.12.1",
@@ -18,8 +18,8 @@
     "requires_reboot": false
   },
   "highlights": [
-    "New cleaning history: every cleaning run is recorded (program, temperature, cycles, result)",
-    "Settings \u2192 Cleaning history with Today / 7 days / custom date filters"
+    "New Cooking / Cleaning Complete summary with energy, water and time used",
+    "Interface improvements across cooking, recipes, multi-tray and settings"
   ],
   "notes": "Tap Install Now when the oven is idle."
 }
