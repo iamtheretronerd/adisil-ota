@@ -1,14 +1,14 @@
 {
   "channel": "stable",
-  "tag": "v2.5",
-  "published_at": "2026-12-21T19:49:23+05:30",
-  "title": "Oven Software 2.5",
+  "tag": "v2.6",
+  "published_at": "2026-12-22T00:57:18+05:30",
+  "title": "Oven Software 2.6",
   "emergency_recover": false,
   "app": {
-    "version": "2.5",
-    "url": "https://github.com/iamtheretronerd/adisil-ota/releases/download/v2.5/update-aco.apk",
-    "sha256": "704e3be6ef2357ba540bfc8275f8b6c171d8925bfbb45ed5980467e7a8d03661",
-    "size_bytes": 32642180
+    "version": "2.6",
+    "url": "https://github.com/iamtheretronerd/adisil-ota/releases/download/v2.6/update-aco.apk",
+    "sha256": "c5cc511b7f89bd7b0816c60969ffbeafb0cde1b7ab27b94e3246db2a1e53a782",
+    "size_bytes": 33846414
   },
   "system": {
     "version": "2026.12.1",
@@ -18,7 +18,10 @@
     "requires_reboot": false
   },
   "highlights": [
-    "Smoother temperature and time dial controls"
+    "New idle screensaver",
+    "Recently used recipes on the home screen",
+    "New date & time settings and redesigned About page",
+    "Clearer fault screens for oven errors"
   ],
   "notes": "Tap Install Now when the oven is idle."
 }
