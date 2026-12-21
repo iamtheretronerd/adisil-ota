@@ -1,0 +1,12 @@
+# Binary firmware & build artifacts (hosted in GitHub Releases, not Git tree)
+*.img
+*.apk
+*.tar.gz
+*.zip
+work/
+work_*/
+build/
+dist/
+__pycache__/
+*.pyc
+.DS_Store
