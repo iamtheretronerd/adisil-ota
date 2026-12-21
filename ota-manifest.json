@@ -1,13 +1,14 @@
 {
   "channel": "stable",
-  "tag": "v2.0",
-  "published_at": "2026-12-21T15:00:42+05:30",
-  "title": "Adisil OS 2026.12.1 \u00b7 Oven Software 2.0",
+  "tag": "v2.1",
+  "published_at": "2026-12-21T17:38:34+05:30",
+  "title": "Adisil OS 2026.12.1 \u00b7 Oven Software 2.1",
+  "emergency_recover": true,
   "app": {
-    "version": "2.0",
-    "url": "https://github.com/iamtheretronerd/adisil-ota/releases/download/v2.0/update-aco.apk",
-    "sha256": "fc47be33e675af42f73b2929154a84e9597d6b0c5922164c25d576c38e58184b",
-    "size_bytes": 67112141
+    "version": "2.1",
+    "url": "https://github.com/iamtheretronerd/adisil-ota/releases/download/v2.1/update-aco.apk",
+    "sha256": "43c770432f4d84b0174aaa1c3fd03c7ba784a118f84f9b45236a588e8624da05",
+    "size_bytes": 32623113
   },
   "system": {
     "version": "2026.12.1",
@@ -17,9 +18,8 @@
     "requires_reboot": false
   },
   "highlights": [
-    "Vertical 600x1024 zero-chrome combi-oven appliance OS",
-    "Tesla-style GitHub OTA System & App update approval with SHA-256 verification",
-    "Kitchen safety interlock prevents updates during active cooking or cleaning"
+    "Fixes panels getting stuck on the Adisil logo at power-on",
+    "Oven software now ships as an optimized release build"
   ],
-  "notes": "Baseline factory release for Adisil Combi Oven panels."
+  "notes": "Critical fix: the 2.0 factory image contained a debug build of the oven app that crash-looped on startup. Panels on 2.0 install this automatically."
 }
