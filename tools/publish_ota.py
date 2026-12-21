@@ -11,7 +11,7 @@ Examples:
   # 1. App-only OTA update (95% of releases — no .img rebuild needed):
   python3 tools/publish_ota.py \
       --app-version 2.1.0 \
-      --apk /path/to/app-debug.apk \
+      --apk /path/to/app-release.apk \
       --highlight "Faster pre-heat temperature ramp" \
       --notes "Recommended software update for all Adisil Combi Oven panels."
 
@@ -24,7 +24,7 @@ Examples:
 
   # 3. Combined App + OS System Update (plus optional factory .img upload):
   python3 tools/publish_ota.py \
-      --app-version 2.1.0 --apk /path/to/app-debug.apk \
+      --app-version 2.1.0 --apk /path/to/app-release.apk \
       --os-version 2026.12.2 --system-pkg os-patch.tar.gz --reboot \
       --factory-img Adisil_CombiOven_v2.1.0.img \
       --highlight "Full software & OS update"

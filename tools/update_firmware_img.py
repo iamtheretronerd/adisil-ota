@@ -18,13 +18,13 @@ Examples:
 
   # 2. Bake a newer APK + new OS version into a fresh factory USB .img:
   python3 tools/update_firmware_img.py \
-      --apk /path/to/app-debug.apk \
+      --apk /path/to/app-release.apk \
       --os-version 2026.12.2 \
       --out Adisil_CombiOven_v2.1.img
 
   # 3. Also replace the vertical U-Boot + Kernel + Android boot logo:
   python3 tools/update_firmware_img.py \
-      --apk /path/to/app-debug.apk \
+      --apk /path/to/app-release.apk \
       --logo assets/adisil_logo.png \
       --out Adisil_CombiOven_v2.1.img
 """
@@ -151,11 +151,12 @@ def find_e2_tool(name):
     sys.exit(f"Required tool '{name}' not found. Install e2fsprogs (`brew install e2fsprogs` or `apt install e2fsprogs`).")
 
 
-def ensure_base_img(path, repo, tag="v2.0"):
+def ensure_base_img(path, repo, tag=None):
     if os.path.isfile(path):
         return path
-    print(f"Base image '{path}' not found locally — downloading from GitHub Release {repo}@{tag} ...")
-    subprocess.run(["gh", "release", "download", tag, "--repo", repo, "-p", "*.img", "-D", os.path.dirname(os.path.abspath(path)) or "."], check=True)
+    print(f"Base image '{path}' not found locally — downloading from GitHub Release {repo}@{tag or 'latest'} ...")
+    cmd = ["gh", "release", "download"] + ([tag] if tag else []) + ["--repo", repo, "-p", "*.img", "-D", os.path.dirname(os.path.abspath(path)) or "."]
+    subprocess.run(cmd, check=True)
     if not os.path.isfile(path):
         # Fallback if release asset had a different .img filename
         imgs = [f for f in os.listdir(".") if f.endswith(".img")]
@@ -222,7 +223,7 @@ def main():
     ap = argparse.ArgumentParser(description="Download or update the Adisil Rockchip .img firmware.")
     ap.add_argument("--base-img", default=DEFAULT_BASE_IMG, help=f"Base .img (default: {DEFAULT_BASE_IMG})")
     ap.add_argument("--repo", default=REPO, help="GitHub repo hosting base .img release")
-    ap.add_argument("--release-tag", default="v2.0", help="GitHub Release tag for --download-only / missing base .img")
+    ap.add_argument("--release-tag", default=None, help="GitHub Release tag for --download-only / missing base .img (default: latest release)")
     ap.add_argument("--download-only", action="store_true", help="Only download the base .img from GitHub Releases")
     ap.add_argument("--apk", help="New signed com.aco APK to embed into /system/app/AdisilOven")
     ap.add_argument("--logo", help="New PNG boot logo to embed into U-Boot, Kernel, and Android bootanimation")
@@ -335,6 +336,8 @@ def main():
                 'rm "/system/media/bootanimation.zip"',
                 f'write "{ba_zip}" "/system/media/bootanimation.zip"',
                 'set_inode_field "/system/media/bootanimation.zip" mode 0100644',
+                'set_inode_field "/system/media/bootanimation.zip" uid 0',
+                'set_inode_field "/system/media/bootanimation.zip" gid 0',
                 f'ea_set -f "{se_file}" "/system/media/bootanimation.zip" security.selinux',
             ])
             p_cmd = os.path.join(work, "prod.cmds")
@@ -343,6 +346,8 @@ def main():
                     'rm "/media/bootanimation.zip"',
                     f'write "{ba_zip}" "/media/bootanimation.zip"',
                     'set_inode_field "/media/bootanimation.zip" mode 0100644',
+                    'set_inode_field "/media/bootanimation.zip" uid 0',
+                    'set_inode_field "/media/bootanimation.zip" gid 0',
                     f'ea_set -f "{se_file}" "/media/bootanimation.zip" security.selinux',
                 ]) + "\n")
             subprocess.run([debugfs, "-w", "-f", p_cmd, prod_img], check=True, capture_output=True)
@@ -355,8 +360,18 @@ def main():
                 'rm "/system/app/AdisilOven/AdisilOven.apk"',
                 f'write "{apk_abs}" "/system/app/AdisilOven/AdisilOven.apk"',
                 'set_inode_field "/system/app/AdisilOven/AdisilOven.apk" mode 0100644',
+                'set_inode_field "/system/app/AdisilOven/AdisilOven.apk" uid 0',
+                'set_inode_field "/system/app/AdisilOven/AdisilOven.apk" gid 0',
                 f'ea_set -f "{se_file}" "/system/app/AdisilOven/AdisilOven.apk" security.selinux',
             ])
+            # Remove every old native library first, so libraries from an older build
+            # (e.g. debug-only libflipper.so) never linger next to the new APK.
+            ls_out = subprocess.run([debugfs, "-R", "ls -p /system/app/AdisilOven/lib/arm64", sys_img],
+                                    capture_output=True, text=True).stdout
+            for line in ls_out.splitlines():
+                parts = line.split("/")
+                if len(parts) >= 6 and parts[5].endswith(".so"):
+                    sys_cmds.append(f'rm "/system/app/AdisilOven/lib/arm64/{parts[5]}"')
             libs_dir = os.path.join(work, "arm64_libs"); os.makedirs(libs_dir, exist_ok=True)
             with zipfile.ZipFile(apk_abs) as z:
                 for n in z.namelist():
@@ -365,9 +380,10 @@ def main():
                         so_p = os.path.join(libs_dir, so_name)
                         with open(so_p, "wb") as sf: sf.write(z.read(n))
                         sys_cmds.extend([
-                            f'rm "/system/app/AdisilOven/lib/arm64/{so_name}"',
                             f'write "{so_p}" "/system/app/AdisilOven/lib/arm64/{so_name}"',
                             f'set_inode_field "/system/app/AdisilOven/lib/arm64/{so_name}" mode 0100644',
+                            f'set_inode_field "/system/app/AdisilOven/lib/arm64/{so_name}" uid 0',
+                            f'set_inode_field "/system/app/AdisilOven/lib/arm64/{so_name}" gid 0',
                             f'ea_set -f "{se_file}" "/system/app/AdisilOven/lib/arm64/{so_name}" security.selinux',
                         ])
 
@@ -386,6 +402,8 @@ def main():
                 'rm "/system/build.prop"',
                 f'write "{sp_tmp}" "/system/build.prop"',
                 'set_inode_field "/system/build.prop" mode 0100600',
+                'set_inode_field "/system/build.prop" uid 0',
+                'set_inode_field "/system/build.prop" gid 0',
                 f'ea_set -f "{se_file}" "/system/build.prop" security.selinux',
             ])
 
@@ -458,7 +476,10 @@ def main():
 
         print(f"✔ Built flashable Rockchip firmware: {out_img} ({os.path.getsize(out_img)/1024/1024:.2f} MB)")
     finally:
-        shutil.rmtree(work, ignore_errors=True)
+        if os.environ.get("ADISIL_KEEP_WORK"):
+            print(f"(work dir kept: {work})")
+        else:
+            shutil.rmtree(work, ignore_errors=True)
 
 
 if __name__ == "__main__":

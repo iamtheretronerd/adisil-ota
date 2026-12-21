@@ -35,10 +35,10 @@ Every online oven checks `ota-manifest.json` at startup, every 15 minutes in the
 
 | What You Changed | Rebuild the 1.7 GB `.img`? | Command You Run | What the Oven Does |
 | :--- | :--- | :--- | :--- |
-| **1. Changed App APK only** *(95% of updates: UI, recipes, Bluetooth protocol, timers)* | **No** | `python3 tools/publish_ota.py --app-version 2.1.0 --apk /path/to/app-debug.apk ...` | Shows Tesla-style approval sheet when idle → verifies SHA-256 → silently installs ~64 MB APK as Device Owner & relaunches (`system.version` untouched). |
+| **1. Changed App APK only** *(95% of updates: UI, recipes, Bluetooth protocol, timers)* | **No** | `python3 tools/publish_ota.py --app-version 2.1.0 --apk /path/to/app-release.apk ...` | Shows Tesla-style approval sheet when idle → verifies SHA-256 → silently installs ~64 MB APK as Device Owner & relaunches (`system.version` untouched). |
 | **2. Changed OS / Firmware files only** *(boot logo/animation, `boot.img`, `system.prop`, root `install.sh`)* | **No** | `python3 tools/build_os_patch.py ... --out os-patch.tar.gz` then `python3 tools/publish_ota.py --os-version 2026.12.2 --system-pkg os-patch.tar.gz --reboot` | Shows Tesla-style approval sheet when idle → verifies SHA-256 → applies ~1–35 MB OS patch as `root` via `/system/bin/adisil_sysupdate.sh` & reboots (`app.version` untouched). |
 | **3. Changed BOTH App + OS files** | **No** | Pass both `--app-version` / `--apk` **and** `--os-version` / `--system-pkg` in one `publish_ota.py` call | Downloads & SHA-256 verifies both, applies OS patch first, silently installs APK second, and reboots cleanly once. |
-| **4. Manufacturing a new batch of boards** *(USB factory flash)* | **Optional** *(only if you want new boards pre-loaded offline)* | `python3 tools/update_firmware_img.py --apk /path/to/app-debug.apk --out Adisil_v2.1.img` | Produces a fresh 1.71 GB Rockchip `.img` for `RKDevTool` USB **Restore** flashing. |
+| **4. Manufacturing a new batch of boards** *(USB factory flash)* | **Optional** *(only if you want new boards pre-loaded offline)* | `python3 tools/update_firmware_img.py --apk /path/to/app-release.apk --out Adisil_v2.1.img` | Produces a fresh 1.71 GB Rockchip `.img` for `RKDevTool` USB **Restore** flashing. |
 
 ---
 
@@ -48,22 +48,28 @@ Every online oven checks `ota-manifest.json` at startup, every 15 minutes in the
 
 1. In your `aco` app repository, bump `versionCode` (must increase by ≥1) and `versionName` in `android/app/build.gradle`:
    ```gradle
-   versionCode 3
-   versionName "2.1.0"
+   versionCode 4
+   versionName "2.2"
    ```
-2. Build the standalone JS bundle and signed APK (**important:** always sign with `android/app/debug.keystore` so existing ovens accept the silent update; never run `npm install` in `aco`):
+2. Build the **release** APK (signed with `android/app/debug.keystore`, which `build.gradle` already uses for release, so existing ovens accept the silent update; never run `npm install` in `aco`):
    ```bash
-   cd /path/to/aco
-   CI=true npx react-native bundle --platform android --dev false --entry-file index.js \
-     --bundle-output android/app/src/main/assets/index.android.bundle \
-     --assets-dest android/app/src/main/res
-   cd android && ./gradlew assembleDebug -PreactNativeArchitectures=arm64-v8a && cd ..
+   cd /path/to/aco/android
+   ./gradlew assembleRelease -x :react-native-bluetooth-serial:verifyReleaseResources
+   # output: android/app/build/outputs/apk/release/app-release.apk
    ```
+   > ⚠️ **Never ship `assembleDebug` / `app-debug.apk`.** Debug builds include Flipper, whose `libflipper.so`
+   > cannot load when the app runs from `/system/app` (it resolves the system BoringSSL `libcrypto.so`
+   > and crashes with `BN_set_flags` not found). The app then crash-loops and the panel looks stuck on the
+   > Adisil logo — this is exactly what broke v2.0.
+   >
+   > If `hermesc` is killed (exit 137) on macOS, clear Gatekeeper quarantine once:
+   > `xattr -d com.apple.quarantine node_modules/react-native/sdks/hermesc/osx-bin/hermesc`
+
 3. From this `adisil-ota` repo, publish the update to GitHub:
    ```bash
    python3 tools/publish_ota.py \
-     --app-version 2.1.0 \
-     --apk /path/to/aco/android/app/build/outputs/apk/debug/app-debug.apk \
+     --app-version 2.2 \
+     --apk /path/to/aco/android/app/build/outputs/apk/release/app-release.apk \
      --highlight "Improved steam control precision" \
      --highlight "Faster recipe search" \
      --notes "Tap Install Now when the oven is idle."
@@ -120,10 +126,10 @@ If you want to produce a fresh `.img` file for USB flashing brand-new DWIN `DMG1
 #   macOS: brew install e2fsprogs gh && pip install pillow
 #   Linux: sudo apt install e2fsprogs clang gh python3-pil
 
-# Automatically downloads the base v2.0 .img from GitHub Releases (if not already local)
+# Automatically downloads the latest release .img from GitHub Releases (if not already local)
 # and builds a new verified Rockchip RKFW .img:
 python3 tools/update_firmware_img.py \
-  --apk /path/to/aco/android/app/build/outputs/apk/debug/app-debug.apk \
+  --apk /path/to/aco/android/app/build/outputs/apk/release/app-release.apk \
   --logo assets/adisil_logo.png \
   --os-version 2026.12.2 \
   --out Adisil_CombiOven_v2.1.0.img
