@@ -1,14 +1,14 @@
 {
   "channel": "stable",
-  "tag": "v2.2",
-  "published_at": "2026-12-21T17:55:28+05:30",
-  "title": "Oven Software 2.2",
+  "tag": "v2.3",
+  "published_at": "2026-12-21T18:49:29+05:30",
+  "title": "Oven Software 2.3",
   "emergency_recover": false,
   "app": {
-    "version": "2.2",
-    "url": "https://github.com/iamtheretronerd/adisil-ota/releases/download/v2.2/update-aco.apk",
-    "sha256": "ea9b17f8fd56b4d5cf701420dcd9eb7b2d1eb5ed941886e79481a7e0f984431a",
-    "size_bytes": 32635622
+    "version": "2.3",
+    "url": "https://github.com/iamtheretronerd/adisil-ota/releases/download/v2.3/update-aco.apk",
+    "sha256": "ce5e0a0459cb167c3da70de8fc2544a39e40d4e2f20da90a88a13c2a57a802b5",
+    "size_bytes": 32643043
   },
   "system": {
     "version": "2026.12.1",
@@ -18,8 +18,8 @@
     "requires_reboot": false
   },
   "highlights": [
-    "Redesigned first-time setup: Wi-Fi, activation, controller pairing and machine details",
-    "Improved Bluetooth controller pairing"
+    "New cleaning history: every cleaning run is recorded (program, temperature, cycles, result)",
+    "Settings \u2192 Cleaning history with Today / 7 days / custom date filters"
   ],
   "notes": "Tap Install Now when the oven is idle."
 }
