@@ -1,14 +1,14 @@
 {
   "channel": "stable",
-  "tag": "v2.1",
-  "published_at": "2026-12-21T17:38:34+05:30",
-  "title": "Adisil OS 2026.12.1 \u00b7 Oven Software 2.1",
-  "emergency_recover": true,
+  "tag": "v2.2",
+  "published_at": "2026-12-21T17:55:28+05:30",
+  "title": "Oven Software 2.2",
+  "emergency_recover": false,
   "app": {
-    "version": "2.1",
-    "url": "https://github.com/iamtheretronerd/adisil-ota/releases/download/v2.1/update-aco.apk",
-    "sha256": "43c770432f4d84b0174aaa1c3fd03c7ba784a118f84f9b45236a588e8624da05",
-    "size_bytes": 32623113
+    "version": "2.2",
+    "url": "https://github.com/iamtheretronerd/adisil-ota/releases/download/v2.2/update-aco.apk",
+    "sha256": "ea9b17f8fd56b4d5cf701420dcd9eb7b2d1eb5ed941886e79481a7e0f984431a",
+    "size_bytes": 32635622
   },
   "system": {
     "version": "2026.12.1",
@@ -18,8 +18,8 @@
     "requires_reboot": false
   },
   "highlights": [
-    "Fixes panels getting stuck on the Adisil logo at power-on",
-    "Oven software now ships as an optimized release build"
+    "Redesigned first-time setup: Wi-Fi, activation, controller pairing and machine details",
+    "Improved Bluetooth controller pairing"
   ],
-  "notes": "Critical fix: the 2.0 factory image contained a debug build of the oven app that crash-looped on startup. Panels on 2.0 install this automatically."
+  "notes": "Tap Install Now when the oven is idle."
 }
