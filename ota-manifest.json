@@ -1,0 +1,25 @@
+{
+  "channel": "stable",
+  "tag": "v2.0",
+  "published_at": "2026-12-21T15:00:42+05:30",
+  "title": "Adisil OS 2026.12.1 \u00b7 Oven Software 2.0",
+  "app": {
+    "version": "2.0",
+    "url": "https://github.com/iamtheretronerd/adisil-ota/releases/download/v2.0/update-aco.apk",
+    "sha256": "fc47be33e675af42f73b2929154a84e9597d6b0c5922164c25d576c38e58184b",
+    "size_bytes": 67112141
+  },
+  "system": {
+    "version": "2026.12.1",
+    "url": "",
+    "sha256": "",
+    "size_bytes": 0,
+    "requires_reboot": false
+  },
+  "highlights": [
+    "Vertical 600x1024 zero-chrome combi-oven appliance OS",
+    "Tesla-style GitHub OTA System & App update approval with SHA-256 verification",
+    "Kitchen safety interlock prevents updates during active cooking or cleaning"
+  ],
+  "notes": "Baseline factory release for Adisil Combi Oven panels."
+}
