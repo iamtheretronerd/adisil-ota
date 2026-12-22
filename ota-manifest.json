@@ -1,14 +1,14 @@
 {
   "channel": "stable",
-  "tag": "v2.7",
-  "published_at": "2026-12-22T01:34:24+05:30",
-  "title": "Oven Software 2.7",
+  "tag": "v2.8",
+  "published_at": "2026-12-22T17:51:59+05:30",
+  "title": "Oven Software 2.8",
   "emergency_recover": false,
   "app": {
-    "version": "2.7",
-    "url": "https://github.com/iamtheretronerd/adisil-ota/releases/download/v2.7/update-aco.apk",
-    "sha256": "58dc89438109498f110464a1d9f9ae5ebc4346bed42821d47693a661aeced94f",
-    "size_bytes": 33904406
+    "version": "2.8",
+    "url": "https://github.com/iamtheretronerd/adisil-ota/releases/download/v2.8/update-aco.apk",
+    "sha256": "180d88b89c5d17d1b15aefa1a5fc784ce6d4255194bfa64c2ffa194a82a46958",
+    "size_bytes": 33904135
   },
   "system": {
     "version": "2026.12.1",
@@ -18,8 +18,8 @@
     "requires_reboot": false
   },
   "highlights": [
-    "New Outfit typeface for a cleaner look",
-    "Screensaver, home screen, settings and software update screen refinements"
+    "Cleaning history improvements",
+    "Home screen and screensaver refinements"
   ],
   "notes": "Tap Install Now when the oven is idle."
 }
