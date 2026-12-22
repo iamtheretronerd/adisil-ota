@@ -1,14 +1,14 @@
 {
   "channel": "stable",
-  "tag": "v3.0",
-  "published_at": "2026-12-22T18:29:48+05:30",
-  "title": "Oven Software 3.0",
+  "tag": "v3.1",
+  "published_at": "2026-12-22T19:16:54+05:30",
+  "title": "Oven Software 3.1",
   "emergency_recover": false,
   "app": {
-    "version": "3.0",
-    "url": "https://github.com/iamtheretronerd/adisil-ota/releases/download/v3.0/update-aco.apk",
-    "sha256": "ec5615b01b5ca162676df07278b4c007eb34b42e8fc1dd123bceab3d4793c2f0",
-    "size_bytes": 34128288
+    "version": "3.1",
+    "url": "https://github.com/iamtheretronerd/adisil-ota/releases/download/v3.1/update-aco.apk",
+    "sha256": "85460fb4b0baea8fcde34abfd63dd177317df962161f9b7200283903046b55ea",
+    "size_bytes": 34014990
   },
   "system": {
     "version": "2026.12.1",
@@ -18,9 +18,8 @@
     "requires_reboot": false
   },
   "highlights": [
-    "New recipe background and pizza screensaver image",
-    "Cooking progress, multi-tray and cooking summary improvements",
-    "Home screen, settings and cleaning history refinements"
+    "Refreshed screensaver photos",
+    "Home screen and settings refinements"
   ],
   "notes": "Tap Install Now when the oven is idle."
 }
