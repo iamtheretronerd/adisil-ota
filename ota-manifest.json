@@ -1,14 +1,14 @@
 {
   "channel": "stable",
-  "tag": "v3.4",
-  "published_at": "2026-12-23T14:26:34+05:30",
-  "title": "Adisil Software 3.4 \u00b7 OS 2026.12.1",
+  "tag": "v3.5",
+  "published_at": "2026-12-23T15:21:35+05:30",
+  "title": "Adisil Software 3.5 \u00b7 OS 2026.12.1",
   "emergency_recover": false,
   "app": {
-    "version": "3.4",
-    "url": "https://github.com/iamtheretronerd/adisil-ota/releases/download/v3.4/update-aco.apk",
-    "sha256": "8db45a8850beb3d1d93e321f4fcd1a9011df0b003659a6e41a2e5399387ef9b3",
-    "size_bytes": 33695440
+    "version": "3.5",
+    "url": "https://github.com/iamtheretronerd/adisil-ota/releases/download/v3.5/update-aco.apk",
+    "sha256": "8f38d19dac75d5b00651902f7e9040cb8d484948d2add4c342c1e3cd9569f529",
+    "size_bytes": 33696091
   },
   "system": {
     "version": "2026.12.1",
@@ -18,8 +18,8 @@
     "requires_reboot": false
   },
   "highlights": [
-    "New: show the food probe temperature in the top bar (Oven Settings \u2192 Probe temperature)",
-    "Improved Bluetooth connection reliability"
+    "Food probe and Probe temperature are now separate modes: only one can be on at a time",
+    "Probe settings fixes"
   ],
   "notes": "Tap Install Now when the oven is idle."
 }
