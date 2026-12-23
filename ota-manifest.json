@@ -1,14 +1,14 @@
 {
   "channel": "stable",
-  "tag": "v3.3",
-  "published_at": "2026-12-23T12:32:25+05:30",
-  "title": "Oven Software 3.3",
+  "tag": "v3.4",
+  "published_at": "2026-12-23T14:26:34+05:30",
+  "title": "Adisil Software 3.4 \u00b7 OS 2026.12.1",
   "emergency_recover": false,
   "app": {
-    "version": "3.3",
-    "url": "https://github.com/iamtheretronerd/adisil-ota/releases/download/v3.3/update-aco.apk",
-    "sha256": "e77a2395a51a8891f3a99865df14b8d9b7720dd99922ad775fcaaf3a9f6346cd",
-    "size_bytes": 33695392
+    "version": "3.4",
+    "url": "https://github.com/iamtheretronerd/adisil-ota/releases/download/v3.4/update-aco.apk",
+    "sha256": "8db45a8850beb3d1d93e321f4fcd1a9011df0b003659a6e41a2e5399387ef9b3",
+    "size_bytes": 33695440
   },
   "system": {
     "version": "2026.12.1",
@@ -18,8 +18,8 @@
     "requires_reboot": false
   },
   "highlights": [
-    "Improved Bluetooth connection to the oven",
-    "Home and setup screen refinements"
+    "New: show the food probe temperature in the top bar (Oven Settings \u2192 Probe temperature)",
+    "Improved Bluetooth connection reliability"
   ],
   "notes": "Tap Install Now when the oven is idle."
 }
