@@ -1,14 +1,14 @@
 {
   "channel": "stable",
-  "tag": "os-2026.12.2",
-  "published_at": "2026-12-24T15:22:31+05:30",
-  "title": "Adisil OS 2026.12.2",
+  "tag": "v3.8",
+  "published_at": "2026-12-24T16:25:31+05:30",
+  "title": "Adisil Software 3.8",
   "emergency_recover": false,
   "app": {
-    "version": "3.7",
-    "url": "https://github.com/iamtheretronerd/adisil-ota/releases/download/v3.7/update-aco.apk",
-    "sha256": "fdee323a8bcda2de101b91a336d1105a652892ba8b9da8a6ed8d765caaeb9226",
-    "size_bytes": 33771852
+    "version": "3.8",
+    "url": "https://github.com/iamtheretronerd/adisil-ota/releases/download/v3.8/update-aco.apk",
+    "sha256": "bca6e6895629de0826a93b264fea4c829086bfe1c64cda79c03e16f4699610bd",
+    "size_bytes": 33800075
   },
   "system": {
     "version": "2026.12.1",
@@ -25,7 +25,9 @@
     "requires_reboot": false
   },
   "highlights": [
-    "New Adisil Combi logo on the boot screen"
+    "New Adisil keyboard in English, Tamil, Hindi, Telugu and Kannada",
+    "Settings: Language & keyboard",
+    "Recipe details: name and multi-line description"
   ],
-  "notes": "Tap Install Now when the oven is idle, then restart the oven to see the new logo."
+  "notes": "Tap Install Now when the oven is idle, then restart the oven when asked."
 }
