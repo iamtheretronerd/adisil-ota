@@ -31,6 +31,7 @@ Examples:
 
 import argparse
 import hashlib
+import io
 import os
 import shutil
 import struct
@@ -166,26 +167,56 @@ def ensure_base_img(path, repo, tag=None):
     return path
 
 
+def boot_img_id(b):
+    """SHA-1 id stored at offset 576 of an Android boot image header (v0-v2)."""
+    k, _, r, _, s, _, _, pg, ver, _ = struct.unpack("<10I", b[8:48])
+    al = lambda x: ((x + pg - 1) // pg) * pg
+    h = hashlib.sha1()
+    ko = pg; ro = ko + al(k); so = ro + al(r); nxt = so + al(s)
+    for off, sz in ((ko, k), (ro, r), (so, s)):
+        h.update(b[off:off + sz]); h.update(struct.pack("<I", sz))
+    if ver >= 1:
+        rd, = struct.unpack("<I", b[1632:1636]); h.update(b[nxt:nxt + rd]); h.update(struct.pack("<I", rd)); nxt += al(rd)
+    if ver >= 2:
+        dt, = struct.unpack("<I", b[1648:1652]); h.update(b[nxt:nxt + dt]); h.update(struct.pack("<I", dt))
+    return h.digest()
+
+
+def write_bootanimation_zip(frame_png_bytes, out_zip):
+    """Deterministic, uncompressed 600x1024 single-frame bootanimation.zip."""
+    with zipfile.ZipFile(out_zip, "w", compression=zipfile.ZIP_STORED) as zf:
+        for name, data in (("desc.txt", b"600 1024 15\nc 0 0 part0\n"),
+                           ("part0/0000.png", frame_png_bytes),
+                           ("part0/0001.png", frame_png_bytes)):
+            zi = zipfile.ZipInfo(name, date_time=(2026, 1, 1, 0, 0, 0))
+            zi.compress_type = zipfile.ZIP_STORED
+            zi.external_attr = 0o644 << 16
+            zf.writestr(zi, data)
+
+
 def patch_boot_logos_and_anim(logo_png, boot_img_path, out_bootanim_zip):
+    """--logo: a full 600x1024 portrait frame (used as-is, e.g. the app's
+    android/app/src/main/res/drawable/launch_screen.png, so every boot stage is
+    pixel-identical to the app's launch window), or a plain logo that is scaled
+    to 320 px wide and centred on black."""
     from PIL import Image
 
-    logo = Image.open(logo_png).convert("RGBA")
-    if logo.width > 420:
-        logo = logo.resize((320, int(round(logo.height * 320 / logo.width))), Image.Resampling.LANCZOS)
+    src = Image.open(logo_png)
+    if src.size == (600, 1024):
+        portrait = src.convert("RGB")
+        with open(logo_png, "rb") as f:
+            frame_bytes = f.read()
+    else:
+        logo = src.convert("RGBA")
+        if logo.width > 420:
+            logo = logo.resize((320, int(round(logo.height * 320 / logo.width))), Image.Resampling.LANCZOS)
+        portrait = Image.new("RGB", (600, 1024), (0, 0, 0))
+        portrait.paste(logo, ((600 - logo.width) // 2, (1024 - logo.height) // 2), logo)
+        buf = io.BytesIO(); portrait.save(buf, "PNG", optimize=True); frame_bytes = buf.getvalue()
 
-    portrait = Image.new("RGB", (600, 1024), (0, 0, 0))
-    portrait.paste(logo, ((600 - logo.width) // 2, (1024 - logo.height) // 2), logo)
+    write_bootanimation_zip(frame_bytes, out_bootanim_zip)
 
-    with tempfile.NamedTemporaryFile(suffix=".png", delete=False) as tf:
-        p_png = tf.name
-    portrait.save(p_png, "PNG", optimize=True)
-    with zipfile.ZipFile(out_bootanim_zip, "w", compression=zipfile.ZIP_STORED) as zf:
-        zf.writestr("desc.txt", "600 1024 15\nc 0 0 part0\n")
-        zf.write(p_png, "part0/0000.png")
-        zf.write(p_png, "part0/0001.png")
-    os.unlink(p_png)
-
-    # 90° CCW pre-rotation for 90° CW mounted 1024x600 panel
+    # U-Boot/kernel logo: centre 600x600, 90 deg CCW pre-rotation for the 90 deg CW mounted 1024x600 panel
     sq = portrait.crop((0, 212, 600, 812)).transpose(Image.Transpose.ROTATE_90)
     w, h = sq.size
     stride = ((w * 3 + 3) // 4) * 4
@@ -198,23 +229,29 @@ def patch_boot_logos_and_anim(logo_png, boot_img_path, out_bootanim_zip):
         row = raw[y * w * 3 : (y + 1) * w * 3]
         bgr = bytearray(w * 3)
         bgr[0::3] = row[2::3]; bgr[1::3] = row[1::3]; bgr[2::3] = row[0::3]
-        bmp_buf.extend(bgr)
+        bmp_buf.extend(bgr + b"\0" * (stride - w * 3))
 
     with open(boot_img_path, "rb") as bf:
         boot_b = bytearray(bf.read())
     k_sz, _, r_sz, _, s_sz, _, _, page_sz, hdr_ver, _ = struct.unpack("<10I", boot_b[8:48])
     align = lambda x: ((x + page_sz - 1) // page_sz) * page_sz
-    k_off, r_off = page_sz, page_sz + align(k_sz)
-    s_off = r_off + align(r_sz)
+    s_off = page_sz + align(k_sz) + align(r_sz)
     rsce = bytearray(boot_b[s_off : s_off + s_sz])
     _, _, _, tbl_off, tbl_eblk, _, tbl_cnt = struct.unpack("<HHBBBBI", rsce[4:16])
+    replaced = []
     for i in range(tbl_cnt):
         ent = rsce[(tbl_off + i * tbl_eblk) * 512 : (tbl_off + (i + 1) * tbl_eblk) * 512]
         fn = bytes(ent[4:260]).split(b"\x00")[0].decode()
         c_blk, c_sz = struct.unpack("<II", ent[260:268])
-        if fn in ("logo.bmp", "logo_kernel.bmp") and len(bmp_buf) == c_sz:
+        if fn in ("logo.bmp", "logo_kernel.bmp"):
+            if len(bmp_buf) != c_sz:
+                sys.exit(f"{fn} in boot.img is {c_sz} bytes, new logo is {len(bmp_buf)}")
             rsce[c_blk * 512 : c_blk * 512 + c_sz] = bmp_buf
+            replaced.append(fn)
+    if sorted(replaced) != ["logo.bmp", "logo_kernel.bmp"]:
+        sys.exit(f"boot.img resource: expected logo.bmp + logo_kernel.bmp, found {replaced}")
     boot_b[s_off : s_off + s_sz] = rsce
+    boot_b[576:608] = boot_img_id(bytes(boot_b)).ljust(32, b"\0")   # keep the header id valid
     with open(boot_img_path, "wb") as bf:
         bf.write(boot_b)
 
