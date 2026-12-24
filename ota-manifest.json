@@ -1,26 +1,33 @@
 {
   "channel": "stable",
-  "tag": "v3.6",
-  "published_at": "2026-12-24T14:58:40+05:30",
-  "title": "Adisil Software 3.6 \u00b7 OS 2026.12.2",
+  "tag": "v3.7",
+  "published_at": "2026-12-24T15:20:48+05:30",
+  "title": "Adisil Software 3.7",
   "emergency_recover": false,
   "app": {
-    "version": "3.6",
-    "url": "https://github.com/iamtheretronerd/adisil-ota/releases/download/v3.6/update-aco.apk",
-    "sha256": "8f74cb37b11c1b9e0d74dfeaf3a15518585d0ae04494b0b0efb4c8f78f1d01e8",
-    "size_bytes": 33771618
+    "version": "3.7",
+    "url": "https://github.com/iamtheretronerd/adisil-ota/releases/download/v3.7/update-aco.apk",
+    "sha256": "fdee323a8bcda2de101b91a336d1105a652892ba8b9da8a6ed8d765caaeb9226",
+    "size_bytes": 33771852
   },
   "system": {
-    "version": "2026.12.2",
-    "url": "https://github.com/iamtheretronerd/adisil-ota/releases/download/v3.6/adisil-os-update.tar.gz",
-    "sha256": "ebf055e9aeae7e279bf645edee80f9c8d6bb7d4b36bf0151aa4e4d5bc453f6ab",
-    "size_bytes": 15551381,
+    "version": "2026.12.1",
+    "url": "",
+    "sha256": "",
+    "size_bytes": 0,
+    "requires_reboot": false
+  },
+  "system2": {
+    "version": "2026.12.1",
+    "url": "",
+    "sha256": "",
+    "size_bytes": 0,
     "requires_reboot": false
   },
   "highlights": [
-    "New Adisil Combi logo on the boot screen and start-up",
+    "New Adisil Combi logo on the start-up screen",
     "Restart reminder after updates",
-    "Settings, top bar and probe refinements"
+    "Fixes installing system updates"
   ],
-  "notes": "Tap Install Now when the oven is idle, then restart the oven when asked to see the new logo."
+  "notes": "Tap Install Now when the oven is idle, then restart the oven when asked."
 }
