@@ -1,8 +1,8 @@
 {
   "channel": "stable",
-  "tag": "v3.7",
-  "published_at": "2026-12-24T15:20:48+05:30",
-  "title": "Adisil Software 3.7",
+  "tag": "os-2026.12.2",
+  "published_at": "2026-12-24T15:22:31+05:30",
+  "title": "Adisil OS 2026.12.2",
   "emergency_recover": false,
   "app": {
     "version": "3.7",
@@ -18,16 +18,14 @@
     "requires_reboot": false
   },
   "system2": {
-    "version": "2026.12.1",
-    "url": "",
-    "sha256": "",
-    "size_bytes": 0,
+    "version": "2026.12.2",
+    "url": "https://github.com/iamtheretronerd/adisil-ota/releases/download/os-2026.12.2/adisil-os-update.tar.gz",
+    "sha256": "ebf055e9aeae7e279bf645edee80f9c8d6bb7d4b36bf0151aa4e4d5bc453f6ab",
+    "size_bytes": 15551381,
     "requires_reboot": false
   },
   "highlights": [
-    "New Adisil Combi logo on the start-up screen",
-    "Restart reminder after updates",
-    "Fixes installing system updates"
+    "New Adisil Combi logo on the boot screen"
   ],
-  "notes": "Tap Install Now when the oven is idle, then restart the oven when asked."
+  "notes": "Tap Install Now when the oven is idle, then restart the oven to see the new logo."
 }
