@@ -151,13 +151,18 @@ def main():
         elif args.app_version:
             app_block["version"] = args.app_version.lstrip("v")
 
-        sys_block = prev_manifest.get("system", {
+        # OS updates are published under "system2". Apps before 3.7 read "system"
+        # but cannot install OS updates (their installer fails staging the
+        # package, and then skips the app update too), so "system" is always
+        # written empty and only 3.7+ (which read "system2") see OS updates.
+        empty_sys = {
             "version": "2026.12.1",
             "url": "",
             "sha256": "",
             "size_bytes": 0,
             "requires_reboot": False,
-        })
+        }
+        sys_block = dict(prev_manifest.get("system2") or empty_sys)
         if args.system_pkg:
             if not os.path.isfile(args.system_pkg):
                 sys.exit(f"System package not found: {args.system_pkg}")
@@ -193,7 +198,8 @@ def main():
             "title": title,
             "emergency_recover": bool(args.emergency),
             "app": app_block,
-            "system": sys_block,
+            "system": empty_sys,
+            "system2": sys_block,
             "highlights": args.highlight or prev_manifest.get("highlights", []),
             "notes": args.notes or prev_manifest.get("notes", ""),
         }
