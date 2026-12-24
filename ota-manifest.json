@@ -1,25 +1,26 @@
 {
   "channel": "stable",
-  "tag": "v3.5",
-  "published_at": "2026-12-23T15:21:35+05:30",
-  "title": "Adisil Software 3.5 \u00b7 OS 2026.12.1",
+  "tag": "v3.6",
+  "published_at": "2026-12-24T14:58:40+05:30",
+  "title": "Adisil Software 3.6 \u00b7 OS 2026.12.2",
   "emergency_recover": false,
   "app": {
-    "version": "3.5",
-    "url": "https://github.com/iamtheretronerd/adisil-ota/releases/download/v3.5/update-aco.apk",
-    "sha256": "8f38d19dac75d5b00651902f7e9040cb8d484948d2add4c342c1e3cd9569f529",
-    "size_bytes": 33696091
+    "version": "3.6",
+    "url": "https://github.com/iamtheretronerd/adisil-ota/releases/download/v3.6/update-aco.apk",
+    "sha256": "8f74cb37b11c1b9e0d74dfeaf3a15518585d0ae04494b0b0efb4c8f78f1d01e8",
+    "size_bytes": 33771618
   },
   "system": {
-    "version": "2026.12.1",
-    "url": "",
-    "sha256": "",
-    "size_bytes": 0,
+    "version": "2026.12.2",
+    "url": "https://github.com/iamtheretronerd/adisil-ota/releases/download/v3.6/adisil-os-update.tar.gz",
+    "sha256": "ebf055e9aeae7e279bf645edee80f9c8d6bb7d4b36bf0151aa4e4d5bc453f6ab",
+    "size_bytes": 15551381,
     "requires_reboot": false
   },
   "highlights": [
-    "Food probe and Probe temperature are now separate modes: only one can be on at a time",
-    "Probe settings fixes"
+    "New Adisil Combi logo on the boot screen and start-up",
+    "Restart reminder after updates",
+    "Settings, top bar and probe refinements"
   ],
-  "notes": "Tap Install Now when the oven is idle."
+  "notes": "Tap Install Now when the oven is idle, then restart the oven when asked to see the new logo."
 }
