@@ -1,14 +1,14 @@
 {
   "channel": "stable",
-  "tag": "v3.9",
-  "published_at": "2026-12-25T09:31:48+05:30",
-  "title": "Adisil Software 3.9",
+  "tag": "v4.0",
+  "published_at": "2026-12-25T23:32:25+05:30",
+  "title": "Adisil Software 4.0",
   "emergency_recover": false,
   "app": {
-    "version": "3.9",
-    "url": "https://github.com/iamtheretronerd/adisil-ota/releases/download/v3.9/update-aco.apk",
-    "sha256": "cd7902fa6a8dcbe4a151b1c9d445fe043bec1bf46a147d2589aec8798f79ded1",
-    "size_bytes": 33802379
+    "version": "4.0",
+    "url": "https://github.com/iamtheretronerd/adisil-ota/releases/download/v4.0/update-aco.apk",
+    "sha256": "746db8755200e09c66b80ef66834a8d1ae93d5fcc718ddf2a7f469beb27c7b25",
+    "size_bytes": 33802397
   },
   "system": {
     "version": "2026.12.1",
@@ -25,9 +25,8 @@
     "requires_reboot": false
   },
   "highlights": [
-    "Food probe can be set per step: mix probe steps and timer steps in one cook",
-    "Cabin temperature always shown, with the probe reading beside it",
-    "Controller firmware shown in Settings > About"
+    "With Food probe on, the probe reading stays in the top bar for the whole cook",
+    "Per-step probe: mix probe steps and timer steps in one cook"
   ],
   "notes": "Tap Install Now when the oven is idle, then restart the oven when asked."
 }
