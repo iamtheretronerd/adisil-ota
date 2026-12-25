@@ -1,14 +1,14 @@
 {
   "channel": "stable",
-  "tag": "v3.8",
-  "published_at": "2026-12-24T16:25:31+05:30",
-  "title": "Adisil Software 3.8",
+  "tag": "v3.9",
+  "published_at": "2026-12-25T09:31:48+05:30",
+  "title": "Adisil Software 3.9",
   "emergency_recover": false,
   "app": {
-    "version": "3.8",
-    "url": "https://github.com/iamtheretronerd/adisil-ota/releases/download/v3.8/update-aco.apk",
-    "sha256": "bca6e6895629de0826a93b264fea4c829086bfe1c64cda79c03e16f4699610bd",
-    "size_bytes": 33800075
+    "version": "3.9",
+    "url": "https://github.com/iamtheretronerd/adisil-ota/releases/download/v3.9/update-aco.apk",
+    "sha256": "cd7902fa6a8dcbe4a151b1c9d445fe043bec1bf46a147d2589aec8798f79ded1",
+    "size_bytes": 33802379
   },
   "system": {
     "version": "2026.12.1",
@@ -25,9 +25,9 @@
     "requires_reboot": false
   },
   "highlights": [
-    "New Adisil keyboard in English, Tamil, Hindi, Telugu and Kannada",
-    "Settings: Language & keyboard",
-    "Recipe details: name and multi-line description"
+    "Food probe can be set per step: mix probe steps and timer steps in one cook",
+    "Cabin temperature always shown, with the probe reading beside it",
+    "Controller firmware shown in Settings > About"
   ],
   "notes": "Tap Install Now when the oven is idle, then restart the oven when asked."
 }
