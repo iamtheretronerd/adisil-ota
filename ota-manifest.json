@@ -1,14 +1,14 @@
 {
   "channel": "stable",
-  "tag": "v4.0",
-  "published_at": "2026-12-25T23:32:25+05:30",
-  "title": "Adisil Software 4.0",
+  "tag": "v4.1",
+  "published_at": "2026-12-26T15:04:09+05:30",
+  "title": "Adisil Software 4.1",
   "emergency_recover": false,
   "app": {
-    "version": "4.0",
-    "url": "https://github.com/iamtheretronerd/adisil-ota/releases/download/v4.0/update-aco.apk",
-    "sha256": "746db8755200e09c66b80ef66834a8d1ae93d5fcc718ddf2a7f469beb27c7b25",
-    "size_bytes": 33802397
+    "version": "4.1",
+    "url": "https://github.com/iamtheretronerd/adisil-ota/releases/download/v4.1/update-aco.apk",
+    "sha256": "a3c4268fe8ec785b2ee004feffb0a2f25420e5732bc7587548f9ce0ac2f4de13",
+    "size_bytes": 33802479
   },
   "system": {
     "version": "2026.12.1",
@@ -25,8 +25,8 @@
     "requires_reboot": false
   },
   "highlights": [
-    "With Food probe on, the probe reading stays in the top bar for the whole cook",
-    "Per-step probe: mix probe steps and timer steps in one cook"
+    "Cleaning: smoother temperature slider",
+    "Cleaning: selected option is now clearly highlighted"
   ],
   "notes": "Tap Install Now when the oven is idle, then restart the oven when asked."
 }
